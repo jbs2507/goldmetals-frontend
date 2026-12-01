@@ -1,0 +1,9 @@
+# GitHub revisa cada semana si las librerías del proyecto tienen fallos de seguridad conocidos y abre una solicitud con la actualización.
+# No cambia nada solo: tú revisas y aceptas (o no) cada solicitud. Solo funciona si el proyecto está en GitHub.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

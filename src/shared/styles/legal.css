@@ -1,0 +1,252 @@
+/* =========================================
+   LICENCIAS Y RECONOCIMIENTOS (/licencias)
+   Usa las variables del tema (--bg, --card, --tx, --ln, --g1..g3).
+   Los colores de enlace y de texto secundario se ajustan aquí para cumplir el contraste AA en cada tema.
+========================================= */
+
+.legal {
+  --legal-link: #7a5208;
+  --legal-mu: #6b5a30;
+  --legal-foco: #a8730f;
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--tx);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme="dark"] .legal {
+  --legal-link: var(--g1);
+  --legal-mu: var(--mu);
+  --legal-foco: var(--g1);
+}
+
+.legal a {
+  color: var(--legal-link);
+  text-underline-offset: 3px;
+}
+
+.legal a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.legal a:focus-visible,
+.legal-tabla-scroll:focus-visible {
+  outline: 2px solid var(--legal-foco);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---------- Encabezado ---------- */
+.legal-cab {
+  border-bottom: 1px solid var(--ln);
+  background: var(--card);
+}
+
+.legal-cab-in {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 24px;
+}
+
+.legal-volver {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.legal-cab h1 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.legal-sub {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--legal-mu);
+}
+
+.legal-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--legal-mu);
+}
+
+/* ---------- Cuerpo ---------- */
+.legal-cuerpo {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.legal-contenido {
+  min-width: 0;
+  max-width: 780px;
+}
+
+.legal-contenido section {
+  margin-bottom: 36px;
+  scroll-margin-top: 16px;
+}
+
+.legal-contenido h2 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  font-size: 20px;
+  border-bottom: 1px solid var(--ln);
+}
+
+.legal-contenido h3 {
+  margin: 24px 0 10px;
+  font-size: 16px;
+}
+
+.legal-contenido p {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+}
+
+.legal-lista {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 14.5px;
+}
+
+.legal-lista li {
+  margin-bottom: 8px;
+}
+
+.legal-nota {
+  font-size: 13px !important;
+  color: var(--legal-mu);
+}
+
+/* ---------- Índice ---------- */
+.legal-indice {
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 14px 16px;
+  font-size: 13.5px;
+}
+
+.legal-indice-titulo {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--legal-mu);
+}
+
+.legal-indice ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.legal-indice li {
+  margin: 4px 0;
+}
+
+/* ---------- Tablas ---------- */
+.legal-tabla-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.legal-tabla table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.legal-tabla th,
+.legal-tabla td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ln);
+}
+
+.legal-tabla thead th {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--legal-mu);
+  white-space: nowrap;
+}
+
+.legal-tabla tbody th {
+  font-weight: 600;
+}
+
+.legal-tabla tbody tr:last-child th,
+.legal-tabla tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- Pie de la página ---------- */
+.legal-pie {
+  padding-top: 20px;
+  border-top: 1px solid var(--ln);
+  font-size: 13px;
+  color: var(--legal-mu);
+}
+
+.legal-pie p {
+  font-size: 13px !important;
+}
+
+/* ---------- Computador: índice lateral fijo ---------- */
+@media (min-width: 960px) {
+  .legal-cuerpo {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .legal-indice {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+/* ---------- Enlace del pie en la pantalla de ingreso ---------- */
+.auth-legal {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.auth-legal a {
+  color: #a99878;
+  text-decoration: none;
+}
+
+.auth-legal a:hover {
+  color: #e0b63f;
+  text-decoration: underline;
+}
+
+.auth-legal a:focus-visible {
+  outline: 2px solid #e0b63f;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.legal) {
+    scroll-behavior: smooth;
+  }
+}

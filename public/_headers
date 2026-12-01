@@ -1,0 +1,9 @@
+# Cabeceras de seguridad para el hosting de la web. Las leen Netlify y Cloudflare Pages tal cual;
+# en Vercel o Nginx se configuran igual desde su panel (ver SEGURIDAD.md). Si el hosting no las reconoce, simplemente se ignoran.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' blob: https://challenges.cloudflare.com; object-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
