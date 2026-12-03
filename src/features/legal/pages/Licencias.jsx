@@ -26,6 +26,12 @@ const Externo = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 )
 
+// Convierte las direcciones http(s) que aparezcan dentro de un texto en enlaces externos clicables.
+const ConEnlaces = ({ texto }) =>
+  texto.split(/(https?:\/\/[^\s)]+)/g).map((trozo, i) =>
+    i % 2 === 1 ? <Externo key={i} href={trozo}>{trozo}</Externo> : trozo,
+  )
+
 const Parrafos = ({ textos }) => textos.map((t) => <p key={t}>{t}</p>)
 
 // Página pública e independiente: no usa LayoutApp ni Sidebar y no requiere sesión.
@@ -106,9 +112,9 @@ export default function Licencias() {
             <ul className="legal-lista">
               {SERVICIOS.lista.map((s) => (
                 <li key={s.nombre}>
-                  <strong>{s.nombre}:</strong> {s.uso}
+                  <strong>{s.nombre}:</strong> <ConEnlaces texto={s.uso} />
                   {s.terminos && <> <Externo href={s.terminos.url}>{s.terminos.texto}</Externo>.</>}
-                  {s.nota && <> {s.nota}</>}
+                  {s.nota && <> <ConEnlaces texto={s.nota} /></>}
                 </li>
               ))}
             </ul>
