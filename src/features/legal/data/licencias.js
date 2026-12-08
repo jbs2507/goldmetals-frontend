@@ -37,6 +37,24 @@ export const PROPIEDAD_INTELECTUAL = [
 export const TECNOLOGIAS_INTRO =
   'GoldMetals incorpora tecnologías de código abierto que permiten implementar sus funcionalidades. Las versiones indicadas son las registradas en los archivos package-lock.json del proyecto.'
 
+// Enlaces de cada tecnología: una celda puede ser texto, un enlace L(texto, url) o varios enlaces en una lista.
+const L = (t, url) => ({ t, url })
+const npm = (nombre, texto = nombre) => L(texto, `https://www.npmjs.com/package/${nombre}`)
+
+// Licencias que se muestran como enlace cuando aparecen tal cual en la columna «Licencia».
+export const URL_LICENCIA = {
+  'MIT': 'https://opensource.org/license/mit',
+  'MIT-0': 'https://opensource.org/license/mit-0',
+  'Apache 2.0': 'https://www.apache.org/licenses/LICENSE-2.0',
+  'ISC': 'https://opensource.org/license/isc-license-txt',
+  'BSD 2-Clause': 'https://opensource.org/license/bsd-2-clause',
+  'BSD 3-Clause': 'https://opensource.org/license/bsd-3-clause',
+  'PostgreSQL License': 'https://www.postgresql.org/about/licence/',
+  'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
+  'Blue Oak Model License 1.0.0': 'https://blueoakcouncil.org/license/1.0.0',
+  '0BSD (Zero-Clause BSD)': 'https://opensource.org/license/0bsd',
+}
+
 const PENDIENTE = 'Por verificar'
 const LOCK = 'según package-lock.json'
 
@@ -48,9 +66,9 @@ export const TABLAS = [
     titulo: 'Tecnologías del frontend (llegan al navegador)',
     columnas: COL_TEC,
     filas: [
-      ['React', '18.3.1', 'MIT'],
-      ['React DOM', '18.3.1', 'MIT'],
-      ['React Router DOM', '7.18.4', 'MIT'],
+      [L('React', 'https://react.dev/'), '18.3.1', 'MIT'],
+      [L('React DOM', 'https://react.dev/reference/react-dom'), '18.3.1', 'MIT'],
+      [L('React Router DOM', 'https://reactrouter.com/'), '7.18.4', 'MIT'],
     ],
     nota: 'Estas son las tres dependencias directas de producción. Sus dependencias transitivas de producción (cookie, js-tokens, loose-envify, react-router, scheduler y set-cookie-parser) también declaran licencia MIT en el package-lock.json.',
   },
@@ -59,19 +77,19 @@ export const TABLAS = [
     titulo: 'Tecnologías del backend (solo se ejecutan en el servidor)',
     columnas: COL_TEC,
     filas: [
-      ['Node.js', '18 o superior', 'MIT y avisos de terceros'],
-      ['Express', '5.3.0', 'MIT'],
-      ['PostgreSQL (Supabase)', PENDIENTE, 'PostgreSQL License'],
-      ['Node-postgres (pg)', '8.23.1', 'MIT'],
-      ['jsonwebtoken', '9.0.3', 'MIT'],
-      ['bcryptjs', '2.4.3', `MIT (${LOCK}; texto del LICENSE por verificar)`],
-      ['CORS', '2.8.6', 'MIT'],
-      ['Helmet', '8.3.0', 'MIT'],
-      ['Morgan', '1.12.1', 'MIT'],
-      ['dotenv', '16.6.1', 'BSD 2-Clause'],
-      ['Nodemailer', '10.2.1', 'MIT-0'],
-      ['docx', '9.15.0', 'MIT'],
-      ['PDFKit', '0.15.2', 'MIT'],
+      [L('Node.js', 'https://nodejs.org/'), '18 o superior', 'MIT y avisos de terceros'],
+      [L('Express', 'https://expressjs.com/'), '5.3.0', 'MIT'],
+      [[L('PostgreSQL', 'https://www.postgresql.org/'), ' (', L('Supabase', 'https://supabase.com/'), ')'], PENDIENTE, 'PostgreSQL License'],
+      [L('Node-postgres (pg)', 'https://node-postgres.com/'), '8.23.1', 'MIT'],
+      [L('jsonwebtoken', 'https://github.com/auth0/node-jsonwebtoken'), '9.0.3', 'MIT'],
+      [L('bcryptjs', 'https://github.com/dcodeIO/bcrypt.js'), '2.4.3', `MIT (${LOCK}; texto del LICENSE por verificar)`],
+      [L('CORS', 'https://github.com/expressjs/cors'), '2.8.6', 'MIT'],
+      [L('Helmet', 'https://helmetjs.github.io/'), '8.3.0', 'MIT'],
+      [L('Morgan', 'https://github.com/expressjs/morgan'), '1.12.1', 'MIT'],
+      [L('dotenv', 'https://github.com/motdotla/dotenv'), '16.6.1', 'BSD 2-Clause'],
+      [L('Nodemailer', 'https://nodemailer.com/'), '10.2.1', 'MIT-0'],
+      [L('docx', 'https://docx.js.org/'), '9.15.0', 'MIT'],
+      [L('PDFKit', 'https://pdfkit.org/'), '0.15.2', 'MIT'],
     ],
   },
   {
@@ -79,10 +97,10 @@ export const TABLAS = [
     titulo: 'Herramientas de desarrollo',
     columnas: COL_TEC,
     filas: [
-      ['Vite', '5.4.21', 'MIT'],
-      ['@vitejs/plugin-react', '4.7.0', 'MIT'],
-      ['Nodemon', '3.1.14', 'MIT'],
-      ['Ejecutor de pruebas de Node.js (node --test)', 'Incluido en Node.js', 'MIT (parte de Node.js)'],
+      [L('Vite', 'https://vite.dev/'), '5.4.21', 'MIT'],
+      [L('@vitejs/plugin-react', 'https://github.com/vitejs/vite-plugin-react'), '4.7.0', 'MIT'],
+      [L('Nodemon', 'https://nodemon.io/'), '3.1.14', 'MIT'],
+      [L('Ejecutor de pruebas de Node.js (node --test)', 'https://nodejs.org/api/test.html'), 'Incluido en Node.js', 'MIT (parte de Node.js)'],
     ],
     nota: 'Estas herramientas contribuyen a la compilación, mantenimiento y verificación del aplicativo. No se distribuyen a los usuarios finales.',
   },
@@ -91,20 +109,20 @@ export const TABLAS = [
     titulo: 'Dependencias transitivas con licencia distinta de MIT',
     columnas: ['Paquete', 'Versión', 'Licencia', 'Dónde se usa'],
     filas: [
-      ['caniuse-lite', '1.0.30001810', 'CC BY 4.0', 'Frontend, desarrollo'],
-      ['baseline-browser-mapping', '2.11.25', 'Apache 2.0', 'Frontend, desarrollo'],
-      ['source-map-js', '1.2.4', 'BSD 3-Clause', 'Frontend, desarrollo'],
-      ['electron-to-chromium, lru-cache, picocolors, semver 6.3.1, yallist', 'Ver package-lock.json', 'ISC', 'Frontend, desarrollo'],
-      ['dotenv', '16.6.1', 'BSD 2-Clause', 'Backend, producción'],
-      ['buffer-equal-constant-time, qs', '1.0.1 y 6.16.1', 'BSD 3-Clause', 'Backend, producción'],
-      ['ecdsa-sig-formatter', '1.0.11', 'Apache 2.0', 'Backend, producción'],
-      ['nodemailer', '10.2.1', 'MIT-0', 'Backend, producción'],
-      ['pako', '1.0.11', 'MIT y Zlib', 'Backend, producción'],
-      ['tslib', '2.8.1', '0BSD (Zero-Clause BSD)', 'Backend, producción'],
-      ['inherits, once, pg-int8, semver 7.8.5, setprototypeof, split2, wrappy', 'Ver package-lock.json', 'ISC', 'Backend, producción'],
-      ['minimatch', '10.2.6', 'Blue Oak Model License 1.0.0', 'Backend, desarrollo'],
-      ['anymatch, glob-parent, ignore-by-default, touch', 'Ver package-lock.json', 'ISC', 'Backend, desarrollo'],
-      ['png-js', '1.1.0', 'MIT (según el registro de npm; el package-lock.json no declara el campo license)', 'Backend, producción'],
+      [npm('caniuse-lite'), '1.0.30001810', 'CC BY 4.0', 'Frontend, desarrollo'],
+      [npm('baseline-browser-mapping'), '2.11.25', 'Apache 2.0', 'Frontend, desarrollo'],
+      [npm('source-map-js'), '1.2.4', 'BSD 3-Clause', 'Frontend, desarrollo'],
+      [[npm('electron-to-chromium'), ', ', npm('lru-cache'), ', ', npm('picocolors'), ', ', npm('semver', 'semver 6.3.1'), ', ', npm('yallist')], 'Ver package-lock.json', 'ISC', 'Frontend, desarrollo'],
+      [npm('dotenv'), '16.6.1', 'BSD 2-Clause', 'Backend, producción'],
+      [[npm('buffer-equal-constant-time'), ', ', npm('qs')], '1.0.1 y 6.16.1', 'BSD 3-Clause', 'Backend, producción'],
+      [npm('ecdsa-sig-formatter'), '1.0.11', 'Apache 2.0', 'Backend, producción'],
+      [npm('nodemailer'), '10.2.1', 'MIT-0', 'Backend, producción'],
+      [npm('pako'), '1.0.11', 'MIT y Zlib', 'Backend, producción'],
+      [npm('tslib'), '2.8.1', '0BSD (Zero-Clause BSD)', 'Backend, producción'],
+      [[npm('inherits'), ', ', npm('once'), ', ', npm('pg-int8'), ', ', npm('semver', 'semver 7.8.5'), ', ', npm('setprototypeof'), ', ', npm('split2'), ', ', npm('wrappy')], 'Ver package-lock.json', 'ISC', 'Backend, producción'],
+      [npm('minimatch'), '10.2.6', 'Blue Oak Model License 1.0.0', 'Backend, desarrollo'],
+      [[npm('anymatch'), ', ', npm('glob-parent'), ', ', npm('ignore-by-default'), ', ', npm('touch')], 'Ver package-lock.json', 'ISC', 'Backend, desarrollo'],
+      [npm('png-js'), '1.1.0', 'MIT (según el registro de npm; el package-lock.json no declara el campo license)', 'Backend, producción'],
     ],
     nota: 'Inventario del 1 de diciembre de 2026: el frontend registra 114 paquetes (9 de producción) y el backend 197 (171 de producción u opcionales). Las licencias de esta tabla provienen del package-lock.json; el texto original de cada licencia se contrastará con los archivos LICENSE instalados. Un paquete sin campo license en el lock (como png-js) se contrasta con el registro de npm y, si tampoco allí consta, se registra como pendiente de verificación, no como carente de licencia.',
   },
@@ -149,7 +167,7 @@ export const SERVICIOS = {
   lista: [
     { nombre: 'Supabase (PostgreSQL)', uso: 'Alojamiento de la base de datos (backend).', terminos: { texto: 'Términos de Supabase', url: 'https://supabase.com/terms' } },
     { nombre: 'Correo SMTP (Gmail)', uso: 'Envío de correos de confirmación y recuperación de contraseña (backend). La configuración de ejemplo usa smtp.gmail.com.', terminos: { texto: 'Términos de Google', url: 'https://policies.google.com/terms' } },
-    { nombre: 'Gold API (api.gold-api.com)', uso: 'Precio internacional del oro (XAU), consultado desde el frontend y el backend.', terminos: null, nota: `Condiciones de uso: ${PENDIENTE}.` },
+    { nombre: 'Gold API (api.gold-api.com)', uso: 'Precio internacional del oro (XAU), consultado desde el frontend y el backend.', terminos: { texto: 'Sitio de Gold API', url: 'https://gold-api.com/' }, nota: `Condiciones de uso: ${PENDIENTE}.` },
     { nombre: 'Open Exchange Rates API (open.er-api.com)', uso: 'Tasa de cambio del dólar (frontend).', terminos: { texto: 'Términos de ExchangeRate-API', url: 'https://www.exchangerate-api.com/terms' }, nota: 'Su endpoint de acceso abierto indica que requiere atribución a exchangerate-api.com (https://www.exchangerate-api.com/docs/free).' },
     { nombre: 'currency-api en jsDelivr (cdn.jsdelivr.net)', uso: 'Fuente de respaldo para la tasa del dólar cuando falla la principal (frontend).', terminos: { texto: 'Repositorio y licencia de currency-api', url: 'https://github.com/fawazahmed0/exchange-api' }, nota: 'El repositorio publica su LICENSE bajo CC0 1.0 Universal (dedicación al dominio público).' },
     { nombre: 'Datos Abiertos Colombia (datos.gov.co)', uso: 'Tasa representativa del mercado (TRM) y división político-administrativa (DIVIPOLA, DANE), consultadas desde el backend.', terminos: { texto: 'Portal de Datos Abiertos Colombia', url: 'https://www.datos.gov.co/' }, nota: `Licencia de los conjuntos de datos: ${PENDIENTE}.` },
